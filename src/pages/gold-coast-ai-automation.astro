@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/gold-coast-ai-automation';
 const title = 'Gold Coast AI Automation for Small Businesses | Aussie AI';
-const description = 'AI agents and workflow automation for Gold Coast small businesses. Faster lead response, fewer missed calls and less repetitive admin for trades, clinics and tourism operators.';
+const description = 'AI agents and workflow automation for Gold Coast small businesses: instant lead response from Coolangatta to Coomera, cleaner handovers and less admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'For crews and clinics from Coolangatta to Coomera: instant reply, job capture, clean summary to your team.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'Handles tourist-season surges and after-hours enquiries for hospitality, trades and clinics.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Booking confirmations, review requests and follow-ups that run between your existing tools.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Gold Coast service businesses that need faster lead response',
-  'Trades and construction teams working across the Gold Coast',
-  'Clinics, salons and tourism operators handling after hours enquiries',
-  'Agencies and consultants managing enquiries across several tools',
+  'Construction and apartment build trades',
+  'Hospitality, tourism and event suppliers',
+  'Health, aged care and allied practices',
+  'Businesses in the Coomera-Yatala industrial corridor',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Gold Coast business by the numbers',
+  text: 'Construction is the largest business sector on the Gold Coast at 18.4 percent of all registered businesses (2024-25), ahead of the 17.0 percent statewide average.',
+  label: 'Gold Coast City economic profile (economy.id)',
+  href: 'https://economy.id.com.au/gold-coast/number-of-businesses-by-industry',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Gold Coast AI automation</p>
+        <p class="eyebrow">gold coast AI automation</p>
         <h1>Practical AI agents for Gold Coast small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Gold Coast businesses, from tradies and builders to clinics, salons and tour operators. Faster replies, cleaner handovers and less repetitive admin, without a software rebuild.</p>
+        <p class="lead">The Gold Coast runs on seasonal swings and a 57-kilometre strip of customers - tourism waves, construction cranes and retirees in between. Aussie AI builds automation that answers, qualifies and books whether it is peak season or a quiet Tuesday, so no enquiry slips through.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Gold Coast businesses.</h2>
-          <p>From trades teams in Burleigh and Southport to clinics and tour operators near Surfers Paradise, the copy, handover rules and customer experience are written for Gold Coast customers and Australian businesses.</p>
+          <h2>Built for a tourism and construction economy.</h2>
+          <p>The Coast's small business mix is distinctive: hospitality and tourism suppliers, apartment and construction trades, health and aged care serving one of Australia's oldest populations, and the industrial corridor from Coomera to Yatala keeping it all running. Enquiry volumes swing hard with seasons and school holidays - and staffing for the peak means paying for the trough. Automation flattens that curve: consistent response in every month, intake that captures the surge, and handovers your team can act on.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Gold Coast in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

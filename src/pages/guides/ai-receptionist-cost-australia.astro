@@ -12,6 +12,7 @@ const providers = [
   { name: 'Johnni AI', price: '$44+GST/mo', note: 'billed annually, entry AI plan', },
   { name: 'Vereo', price: '$79+GST/mo', note: 'published starting AI plan', },
   { name: 'Hey Jodie', price: '$99/mo', note: 'published starting AI plan', },
+  { name: 'LazyTradie', price: '$49/mo incl. GST', note: 'founding price valid to 19 Dec 2026, Solo plan', },
   { minuteRates: true, name: 'Per-call / per-minute services', price: '~$1.50-$2.50/call', note: 'typical metered answering, costs scale with volume', },
   { name: 'Managed done-for-you (AU)', price: '$299-$899+/mo', note: 'setup, custom training, integrations included', },
   { name: 'Human virtual receptionist', price: '$250-$700+/mo', note: 'call-centre staff, typically per-call bundles', },
@@ -25,7 +26,7 @@ const faqs: [string, string][] = [
   ['What drives the price up or down?',
    'Call volume, integration depth (calendar, CRM, job management tools), number of numbers, voice quality, and whether you want a managed setup or self-service software. Setup fees for custom-trained agents typically run $0-$500 one-off.'],
   ['Is an AI receptionist cheaper than a human receptionist?',
-   'Yes, by a wide margin. A full-time receptionist in Australia costs roughly $65,000-$75,000 a year plus super. Even a top-tier managed AI receptionist at $899/mo is about $11,000 a year, and entry software plans are under $600 a year.'],
+   'Yes, by a wide margin. A full-time receptionist in Australia costs $60,000-$70,000 a year before super in SEEK salary data. Even a top-tier managed AI receptionist at $899/mo is about $11,000 a year, and entry software plans are under $600 a year.'],
   ['Do I pay per call or per month?',
    'Both models exist. Subscription plans include a monthly call allowance with excess calls charged cheaply. Metered services charge per answered call. Businesses over roughly 300 calls a month almost always do better on a subscription.'],
   ['What should I check before signing up?',
@@ -52,13 +53,13 @@ const schemas = [
       <p class="eyebrow">GUIDE</p>
       <h1>AI Receptionist Cost in Australia (2026)</h1>
       <p class="lead">Real prices from published Australian plans, per-call rates and managed setups, so you know what you will actually pay before you talk to anyone.</p>
-      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated November 2026 · 6 min read</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated December 2026 · 6 min read · Prices verified December 2026 — see <a href="/guides/ai-receptionist-cost-australia#sources">sources</a></p>
     </div></section>
 
     <section class="section"><div class="container narrow reveal">
       <h2>Quick answer</h2>
       <p>If you want a number now: <strong>self-service AI receptionist software starts at $44-$99+GST per month</strong> in Australia, while <strong>managed done-for-you services run $299-$899+ per month</strong>. Metered per-call answering sits around <strong>$1.50-$2.50 per answered call</strong>. Almost every provider prices this way in 2026, and the gap between cheap software and managed service is the difference between configuring it yourself versus having someone build, train and monitor it for you.</p>
-      <p>One reality check worth knowing up front: the "$49/month AI receptionist" ads you see are mostly US services priced in USD. They often lack Australian numbers, local accents and GST invoices. Genuine Australian-ready plans cost more, and the table below shows what is actually published.</p>
+      <p>One reality check worth knowing up front: the "$49/month AI receptionist" ads you see are mostly US services priced in USD (Australia's LazyTradie also runs a $49 founding price, GST-inclusive, until 19 Dec 2026). They often lack Australian numbers, local accents and GST invoices. Genuine Australian-ready plans cost more, and the table below shows what is actually published.</p>
 
       <h2>What Australian providers charge (published prices)</h2>
       <p>These are starting prices pulled from providers' own pages in late 2026. Most scale up with call volume and features.</p>
@@ -82,7 +83,7 @@ const schemas = [
       <p>Three costs catch people out. First, <strong>setup fees</strong>: custom-trained agents typically run $0-$500 one-off, depending on how much of your business logic the provider has to build. Second, <strong>telephony</strong>: Australian phone numbers are usually cheap ($5-$15/month) but porting an existing number or adding toll-free numbers costs more. Third, <strong>overage</strong>: plans include a call allowance, and excess calls are charged per call or push you up a tier. Ask each provider for the overage rate before signing, not after.</p>
 
       <h2>AI receptionist vs human receptionist: the real cost gap</h2>
-      <p>A full-time receptionist in Australia costs roughly <strong>$65,000-$75,000 a year</strong> plus superannuation, leave and desk costs. Even the most expensive managed AI receptionist at $899/month is about $11,000 a year all-in. Entry-level software is under $600 a year. The honest framing is not that AI replaces a great receptionist: it is that for the 60-70% of calls that are routine (hours, directions, booking, "can I get a quote"), an AI receptionist handles them at a fraction of the cost, and your team handles the calls that actually need a human.</p>
+      <p>A full-time receptionist in Australia costs <strong>$60,000-$70,000 a year</strong> before super in SEEK salary data, before adding superannuation, leave and desk costs. Even the most expensive managed AI receptionist at $899/month is about $11,000 a year all-in. Entry-level software is under $600 a year. The honest framing is not that AI replaces a great receptionist: it is that for the 60-70% of calls that are routine (hours, directions, booking, "can I get a quote"), an AI receptionist handles them at a fraction of the cost, and your team handles the calls that actually need a human.</p>
 
       <h2>What you should get for your money</h2>
       <ul>
@@ -105,6 +106,16 @@ const schemas = [
       <div class="faq-list">
         {faqs.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
       </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://johnni.ai/" target="_blank" rel="noopener">Johnni AI</a>, published plans: entry plan A$49/mo +GST billed monthly or A$44/mo +GST billed annually (checked December 2026).</li>
+        <li><a href="https://vereo.com.au/pricing" target="_blank" rel="noopener">Vereo pricing</a>, Starter $79+GST/mo, 100 inbound minutes, no lock-in (checked December 2026).</li>
+        <li><a href="https://heyjodie.com/en-au/pricing/" target="_blank" rel="noopener">Hey Jodie pricing</a>, from A$99/month ex GST, unlimited minutes (checked December 2026).</li>
+        <li><a href="https://lazytradie.com.au/pricing/" target="_blank" rel="noopener">LazyTradie pricing</a>, Solo A$49/mo incl. GST founding price valid to 19 December 2026 (checked December 2026).</li>
+        <li><a href="https://au.seek.com/career-advice/role/receptionist/salary" target="_blank" rel="noopener">SEEK receptionist salary guide</a>, average Australian receptionist salary $60,000-$70,000 (accessed December 2026).</li>
+      </ul>
+      <p style="font-size:0.85rem;opacity:0.8;">Prices are the entry plans shown on each provider’s own pricing page when checked on 1 December 2026. Managed-service ($299-$899+/mo) and per-call ($1.50-$2.50) ranges are market observations, not quotes. Prices change — confirm on the provider’s page before buying.</p>
 
       <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:12px;">
         <h2 style="margin-top:0;">Want a live demo on your own number?</h2>

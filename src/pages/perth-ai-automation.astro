@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/perth-ai-automation';
 const title = 'Perth AI Automation for Small Businesses | Aussie AI';
-const description = 'AI and workflow automation for Perth small businesses that want faster lead response and less repetitive admin.';
+const description = 'AI agents and workflow automation for Perth small businesses: instant lead response from Joondalup to Mandurah, cleaner handovers and less admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'For crews spread from Joondalup to Mandurah: instant reply, site detail capture, clean summary to your office.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'Covers after-hours and peak-period enquiries for Perth clinics, offices and mining services firms.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Quote chasers, review requests and job updates that run between your existing tools automatically.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Perth service businesses that need faster lead response',
-  'Trades and home services teams working across the Perth metro area',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Agencies and consultants managing enquiries across several tools',
+  'Mining and resources service businesses',
+  'Trades and construction crews across the metro',
+  'Clinics and allied health from Joondalup to Mandurah',
+  'B2B suppliers and consultancies with lead-heavy inboxes',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Perth small business by the numbers',
+  text: 'Western Australia had 238,907 small businesses as at 30 June 2023, with Greater Perth growing 2 percent (+3,146) over that year.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Perth AI automation</p>
+        <p class="eyebrow">perth AI automation</p>
         <h1>Practical AI agents for Perth small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Perth businesses that want faster replies, cleaner handovers and less repetitive admin without a complicated software rebuild. Every system is built around how your team already works.</p>
+        <p class="lead">Perth stretches over 120 kilometres from Joondalup to Mandurah, and your customers are at both ends of it. While your crew is on a job, the next one is calling someone else. Aussie AI builds automation that answers, qualifies and books - no matter where in the metro the day takes your team.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Perth businesses.</h2>
-          <p>From trades teams across the Perth metro area to clinics and agencies in the CBD, the copy, handover rules and customer experience are written for Australian businesses and customers.</p>
+          <h2>Built for the mining services and trades economy.</h2>
+          <p>Perth's small business engine runs on mining and resources services, construction and trades, and a health sector serving one of the fastest-growing capitals in the country. enquiry volumes swing with the resources cycle, and the distances are real: a missed 7am call from a site up north can be a lost contract, not just a lost morning. We build for speed and coverage - instant response anywhere in the metro, smart intake, and clean handovers to the office.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Perth in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

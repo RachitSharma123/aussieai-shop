@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/sydney-ai-automation';
 const title = 'Sydney AI Automation for Small Businesses | Aussie AI';
-const description = 'AI agents and workflow automation for Sydney small businesses that want faster lead response, fewer missed calls and less repetitive admin.';
+const description = 'AI agents and workflow automation for Sydney small businesses across a huge metro: instant lead response from Parramatta to Penrith, cleaner handovers and less admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'For crews working across Western Sydney and the shire: instant reply, detail capture, clean summary to your phone or inbox.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'Answers common enquiries and booking requests around the clock for clinics, offices and agencies across the metro.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Quote follow-ups, review requests and reporting that run themselves between your existing tools.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Sydney service businesses that need faster lead response',
-  'Trades and home services teams working across Greater Sydney',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Agencies and consultants managing enquiries across several tools',
+  'Trades and home services working across greater Sydney',
+  'Professional services firms in the CBD and North Sydney',
+  'Clinics and allied health practices in every corridor',
+  'Agencies and consultancies with lead-heavy inboxes',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Sydney small business by the numbers',
+  text: 'Greater Sydney had 594,855 small businesses as at 30 June 2023, about 70 percent of all NSW small businesses.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Sydney AI automation</p>
+        <p class="eyebrow">sydney AI automation</p>
         <h1>Practical AI agents for Sydney small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Sydney businesses that want faster replies, cleaner handovers and less repetitive admin without a complicated software rebuild. Every system is built around how your team already works.</p>
+        <p class="lead">Sydney is enormous - customers, crews and clients spread from the CBD and Inner West out to Parramatta, Blacktown and Penrith. Every missed call is a job handed to a competitor closer by. Aussie AI builds automation that answers, qualifies and books while your team is on the road or on site.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Sydney businesses.</h2>
-          <p>From trades teams in Western Sydney to clinics and agencies across the CBD, the copy, handover rules and customer experience are written for Australian businesses and customers.</p>
+          <h2>Built for a city that runs on tight schedules.</h2>
+          <p>Sydney's small business economy spans professional services in the CBD, construction and trades across Western Sydney, and health practices through every corridor in between. Travel distances are the biggest hidden tax on the day: an hour between jobs is an hour nobody answered the phone. Our systems cover the front line - instant response, smart intake, and clean handovers - so growth does not mean hiring a full-time receptionist first.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Sydney in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

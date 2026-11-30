@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/melbourne-ai-automation';
 const title = 'Melbourne AI Automation for Small Businesses | Aussie AI';
-const description = 'Melbourne-based AI agents and workflow automation for Australian small businesses that want faster lead response and less repetitive admin.';
+const description = 'Melbourne-built AI agents and workflow automation for local small businesses: faster lead response, cleaner handovers and less repetitive admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'For crews and clinics across metro Melbourne: instant reply, job detail capture and a clean summary for your team.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'After-hours and overflow reception for Melbourne clinics, offices and agencies, with human escalation built in.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Connect your forms, inbox, calendar and quoting so every enquiry moves without copy-paste.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Local service businesses that need faster lead response',
-  'Tradies and home services teams working on site',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Agencies and consultants managing enquiries across several tools',
+  'Melbourne trades and home services businesses',
+  'Clinics and allied health across metro Melbourne',
+  'NDIS providers and allied admin-heavy practices',
+  'Agencies, consultants and B2B services',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Melbourne small business by the numbers',
+  text: 'Victoria had 701,061 small businesses as at 30 June 2023; Melbourne City alone counted 40,685, the highest of any Greater Melbourne area.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Melbourne AI automation</p>
+        <p class="eyebrow">melbourne AI automation</p>
         <h1>Practical AI agents for Melbourne small businesses.</h1>
-        <p class="lead">Aussie AI is Melbourne-based and builds automation for businesses that want faster replies, cleaner handovers and less repetitive admin without a complicated software rebuild.</p>
+        <p class="lead">We are Melbourne built. From the CBD and inner suburbs out to the eastern corridors and the west, we know how local businesses actually run - because we build for them every day. Aussie AI answers, qualifies and books while your team does the work only they can do.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built in Melbourne.</h2>
-          <p>The copy, handover rules and customer experience are written for Australian businesses and customers.</p>
+          <h2>Home town advantage.</h2>
+          <p>Melbourne's small business mix runs from professional services and health through to trades, hospitality suppliers and creative agencies. We build from here: same time zone, same suburbs, same realities - parking across four council areas, crews criss-crossing the Monash and the Eastern, clinics with waitlists that need follow-up to stay full. When you call, you talk to the people who build your system, not an offshore account manager.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Melbourne in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

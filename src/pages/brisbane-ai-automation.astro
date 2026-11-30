@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/brisbane-ai-automation';
 const title = 'Brisbane AI Automation for Small Businesses | Aussie AI';
-const description = 'AI agents and workflow automation for Brisbane small businesses that want faster lead response and less repetitive admin.';
+const description = 'AI agents and workflow automation built for Brisbane small businesses: faster lead response across South East Queensland, cleaner handovers and less repetitive admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'Trades and field crews across Logan, Ipswich and Redlands lose jobs to missed calls. We reply instantly, collect the details and hand your team a clean summary.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'Handles after-hours enquiries and booking requests for Brisbane clinics and offices, with clear escalation to your staff.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Connect your forms, inbox, calendar and quoting tools so enquiries move without copy-paste.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Brisbane service businesses that need faster lead response',
-  'Trades and home services teams working across South East Queensland',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Agencies and consultants managing enquiries across several tools',
+  'Trades working across Brisbane, Logan, Ipswich, Moreton Bay and Bayside',
+  'Clinics and allied health in the CBD and outer suburbs',
+  'NDIS providers managing intake and progress notes',
+  'Agencies and consultants juggling enquiries across several tools',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Brisbane small business by the numbers',
+  text: 'Greater Brisbane had 221,618 small businesses as at 30 June 2023, 46 percent of all Queensland small businesses.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Brisbane AI automation</p>
+        <p class="eyebrow">brisbane AI automation</p>
         <h1>Practical AI agents for Brisbane small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Brisbane businesses that want faster replies, cleaner handovers and less repetitive admin without a complicated software rebuild. Every system is built around how your team already works.</p>
+        <p class="lead">Brisbane crews are spread from the CBD to Logan, Ipswich and Moreton Bay, and most missed jobs happen while the team is on site. Aussie AI builds automation that answers, qualifies and books while your people work - built around how your business already runs, not a software rebuild.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Brisbane businesses.</h2>
-          <p>From trades teams across South East Queensland to clinics and agencies in the CBD, the copy, handover rules and customer experience are written for Australian businesses and customers.</p>
+          <h2>Built for South East Queensland businesses.</h2>
+          <p>Brisbane's small business base is heavy on construction and trades, health care and professional services - industries where the work happens away from a desk. With major infrastructure spending flowing into the city ahead of the 2032 Olympics, tradies and suppliers have more enquiry volume than ever and less time to answer it. We build for that reality: fast first response, intake that works while the ute is moving, and handovers your office can act on.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Brisbane in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

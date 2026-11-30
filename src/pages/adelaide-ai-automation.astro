@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/adelaide-ai-automation';
 const title = 'Adelaide AI Automation for Small Businesses | Aussie AI';
-const description = 'AI agents and workflow automation for Adelaide small businesses. Faster lead response, fewer missed calls and less repetitive admin for trades, clinics and professional services.';
+const description = 'AI agents and workflow automation for Adelaide small businesses: every enquiry answered from Gawler to Willunga, cleaner handovers and less admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'Instant reply and detail capture for crews and clinics from Gawler to the southern suburbs.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'After-hours reception for Adelaide clinics, offices and suppliers, with escalation to your staff.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Quote follow-up, review requests and reporting that run themselves between your tools.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Adelaide service businesses that need faster lead response',
-  'Trades and home services teams working across greater Adelaide',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Professional services firms managing enquiries across several tools',
+  'Defence and manufacturing supply businesses',
+  'Trades and construction across the metro',
+  'Clinics and allied health practices',
+  'Food, wine and hospitality suppliers',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Adelaide small business by the numbers',
+  text: 'Adelaide City counted 12,024 small businesses as at 30 June 2023, the largest count across Greater Adelaide, which holds 76 percent of SA small businesses.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Adelaide AI automation</p>
+        <p class="eyebrow">adelaide AI automation</p>
         <h1>Practical AI agents for Adelaide small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Adelaide businesses that want faster replies, cleaner handovers and less repetitive admin, without a complicated software rebuild. Every system is built around how your team already works.</p>
+        <p class="lead">Adelaide's market is tight-knit - reputation spreads fast and every enquiry carries real weight. Aussie AI builds automation that answers, qualifies and books while your team works, so the job that would have gone to a competitor stays with you.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Adelaide businesses.</h2>
-          <p>From trades teams in the northern suburbs to clinics and professional firms in the CBD, the copy, handover rules and customer experience are written for South Australian businesses and customers.</p>
+          <h2>Built for a city where every lead counts.</h2>
+          <p>Adelaide's small business base spans defence and advanced manufacturing supply chains, food and wine, construction and trades, and a health sector anchored by the hospitals along the northern corridor. It is a relationship market: referrals matter, response time is remembered, and a missed call in a smaller pond hands a customer straight to the next name. We build for that - instant response, careful intake, and follow-up that keeps your referral engine warm.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Adelaide in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

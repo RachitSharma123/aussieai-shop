@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { breadcrumbSchema, canonicalPath } from '../data/seo';
+
+const path = '/how-we-create-content';
+const title = 'How We Create Content | Aussie AI';
+const description = 'Our editorial policy: how Aussie AI researches, sources and updates guides, how we verify prices, and how to correct us.';
+
+const schemas = [
+  breadcrumbSchema([
+    ['Home', '/'],
+    ['How We Create Content', path],
+  ]),
+];
+
+const principles = [
+  ['Written by a person, checked by a person',
+   'Every guide on this site is written and reviewed by Rachit Sharma, who builds AI automation for Australian small businesses. We use AI tools to speed up research and drafting, but a person verifies every claim, price and link before anything is published. Nothing on this site is auto-generated and left unreviewed.'],
+  ['Every statistic names its source',
+   'When a guide cites a number — a price, a salary, a business count — it links to the named source we took it from: the ABS, a government agency, or the provider\'s own published pricing page. If a number is an estimate rather than a published figure, we say so in the text. We do not present estimates as facts.'],
+  ['Prices carry a verification date',
+   'Pricing guides show a "Prices verified" date. That is the month we last checked each provider\'s published pricing page directly. Pricing changes without notice, so always confirm current prices with the provider before signing anything.'],
+  ['We update or we prune',
+   'Guides are re-checked periodically. If a claim can no longer be sourced, it gets removed or clearly labelled as an estimate. If a guide is beyond updating, it gets taken down rather than left to go stale.'],
+  ['Local pages carry local evidence',
+   'Our city pages are not templated name-swaps. Each one includes a verifiable fact about that city\'s small business economy, with a linked source, plus specifics about how our work applies there.'],
+];
+---
+<Base title={title} description={description} canonical={canonicalPath(path)}>
+  <Fragment slot="head">
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+  <Nav />
+  <main>
+    <section class="section page-hero">
+      <div class="container narrow reveal">
+        <p class="eyebrow">Editorial policy</p>
+        <h1>How we create content.</h1>
+        <p class="lead">Aussie AI publishes guides to help Australian small business owners make decisions about AI and automation. This page explains exactly how that content is produced, sourced and kept honest.</p>
+        <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated December 2026</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow reveal">
+        {principles.map(([h, p]) => (
+          <article style="margin-bottom:1.75rem;">
+            <h2>{h}</h2>
+            <p>{p}</p>
+          </article>
+        ))}
+
+        <h2>Corrections</h2>
+        <p>Found something wrong or out of date? Email <a href="mailto:rachit@aussieai.shop">rachit@aussieai.shop</a> or call <a href="tel:+61410706812">0410 706 812</a> and we will fix or remove it. Corrections are made within a few business days.</p>
+
+        <h2>Commercial disclosure</h2>
+        <p>Aussie AI sells AI receptionist and workflow automation services. Guides that compare providers are written to be genuinely useful first — when a provider fits a use case we say so even when we are not affiliated with them, and we link to their published pricing so you can verify our numbers yourself.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

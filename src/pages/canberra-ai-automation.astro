@@ -6,7 +6,7 @@ import { breadcrumbSchema, businessSchema, canonicalPath, serviceSchema } from '
 
 const path = '/canberra-ai-automation';
 const title = 'Canberra AI Automation for Small Businesses | Aussie AI';
-const description = 'AI agents and workflow automation for Canberra small businesses and government contractors. Faster lead response, fewer missed calls and less repetitive admin.';
+const description = 'AI agents and workflow automation for Canberra small businesses: instant lead response across Belconnen, Woden, Gungahlin and Tuggeranong, less admin.';
 const schemas = [
   breadcrumbSchema([
     ['Home', '/'],
@@ -21,18 +21,26 @@ const schemas = [
   }),
 ];
 
-const localServices = [
-  ['Missed call text back', 'Reply to missed callers, collect details and send your team a clean summary.', '/services/missed-call-text-back'],
-  ['AI receptionist', 'Handle common enquiries, intake and booking requests with clear human handoff.', '/services/ai-receptionist'],
-  ['Workflow automation', 'Connect forms, inboxes, calendars, CRMs and spreadsheets so updates move automatically.', '/services/workflow-automation'],
-];
+const localServices = [ 
+  ['Missed call text back', 'For crews and clinics across the town centres and Queanbeyan: instant reply, detail capture, clean summary.', '/services/missed-call-text-back'],
+  ['AI receptionist', 'After-hours and overflow reception for Canberra practices and consultancies, with human escalation.', '/services/ai-receptionist'],
+  ['Workflow automation', 'Procurement-deadline reminders, quote follow-ups and reporting between your existing tools.', '/services/workflow-automation'],
+]
 
 const fit = [
-  'Canberra service businesses that need faster lead response',
-  'Trades and construction teams working across the ACT',
-  'Clinics, allied health and NDIS providers with repeated admin',
-  'Consultants and government contractors managing enquiries across several tools',
+  'Professional services and consultancies',
+  'Defence contractors and suppliers',
+  'Clinics and allied health across the town centres',
+  'Trades with renovation and maintenance waitlists',
 ];
+
+type CitySnapshot = { heading: string; text: string; label: string; href: string };
+const snapshot: CitySnapshot | undefined = {
+  heading: 'Canberra small business by the numbers',
+  text: 'The ACT had 33,992 small businesses as at 30 June 2023.',
+  label: 'ASBFEO State Regional Update 2024 (ABS business counts)',
+  href: 'https://www.asbfeo.gov.au/sites/default/files/2024-05/State+Regional+Update+2024+update+v2.pdf',
+};
 ---
 <Base title={title} description={description} canonical={canonicalPath(path)}>
   <Fragment slot="head">
@@ -42,9 +50,9 @@ const fit = [
   <main>
     <section class="section page-hero">
       <div class="container narrow reveal">
-        <p class="eyebrow">Canberra AI automation</p>
+        <p class="eyebrow">canberra AI automation</p>
         <h1>Practical AI agents for Canberra small businesses.</h1>
-        <p class="lead">Aussie AI builds automation for Canberra businesses, from trades and construction to clinics, consultancies and government contractors. Faster replies, cleaner handovers and less repetitive admin, without a software rebuild.</p>
+        <p class="lead">Canberra is a town of town centres - Belconnen, Woden, Gungahlin, Tuggeranong and the city - plus Queanbeyan just over the border. Small market, high-value contracts, and buyers who expect same-day response. Aussie AI builds automation that answers, qualifies and books while your team focuses on the work.</p>
         <div class="actions">
           <a class="btn primary" href="/contact">Book Free AI Audit</a>
           <a class="btn secondary" href="/services">View Services</a>
@@ -71,11 +79,21 @@ const fit = [
         </article>
         <article class="card reveal">
           <p class="eyebrow">Local context</p>
-          <h2>Built for Canberra businesses.</h2>
-          <p>From trades teams in Belconnen and Tuggeranong to clinics and consultancies in the city, the copy, handover rules and customer experience are written for ACT businesses and customers.</p>
+          <h2>Built for the government and procurement economy.</h2>
+          <p>Canberra's small businesses live around government: professional services and consultancies feeding procurement cycles, defence contractors, health practices serving a public-servant base, and tradies with renovation waitlists through the inner north and south. The market is compact but the standards are high - slow response reads as indifference, and next-best contractor is one suburb away. We build for precision: instant response, structured intake that survives compliance scrutiny, and clean handovers.</p>
         </article>
       </div>
     </section>
+
+    {snapshot && (
+      <section class="section">
+        <div class="container narrow reveal">
+          <p class="eyebrow">Canberra in numbers</p>
+          <h2>{snapshot.heading}</h2>
+          <p>{snapshot.text} <a href={snapshot.href} target="_blank" rel="noopener">{snapshot.label}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="section audit">
       <div class="container narrow reveal">

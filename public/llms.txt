@@ -7,6 +7,9 @@
 - [AI Receptionist](https://aussieai.shop/services/ai-receptionist): 24/7 AI phone and website receptionist for calls, bookings, enquiries and customer triage.
 - [Missed Call Text Back](https://aussieai.shop/services/missed-call-text-back): automatic SMS follow-up when calls are missed so leads are never lost.
 - [Workflow Automation](https://aussieai.shop/services/workflow-automation): connects forms, emails, spreadsheets, calendars, CRMs and alerts so updates happen automatically.
+- [n8n Automation](https://aussieai.shop/services/n8n-automation): design, build and hosting of self-hostable n8n workflows with AI agent steps, owned by the business not rented per-task.
+- [Local LLM for Business](https://aussieai.shop/services/local-llm-business): private AI on your own hardware for document Q&A, drafting and internal knowledge, with data kept in-house.
+- [Websites with Automation](https://aussieai.shop/services/website-with-automation): fast small business sites where every enquiry is captured, followed up and delivered with context.
 
 ## Locations
 
@@ -30,6 +33,7 @@
 
 ## Company
 
+- [How We Create Content](https://aussieai.shop/how-we-create-content): sourcing, verification and update policy for every guide and page.
 - [Process](https://aussieai.shop/process): free audit, automation map, build. No tech overwhelm.
 - [Pricing](https://aussieai.shop/#pricing): Starter from $490 setup + from $99/month. Growth from $1,490 setup + from $249/month. Confirmed after free audit.
 - [Integrations](https://aussieai.shop/integrations): tools and platforms we connect.
