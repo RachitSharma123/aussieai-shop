@@ -1,0 +1,16 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  text?: boolean;
+  size?: number;
+}
+const { variant = 'dark', text = true, size = 34 } = Astro.props;
+---
+<span class:list={['brand-lockup', variant]}>
+  <svg class="brand-mark" width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <rect width="48" height="48" rx="14" fill="currentColor"></rect>
+    <path d="M24 9c.9 6.6 2.7 8.4 9.3 9.3-6.6.9-8.4 2.7-9.3 9.3-.9-6.6-2.7-8.4-9.3-9.3 6.6-.9 8.4-2.7 9.3-9.3Z" fill="#E8A33D"></path>
+    <path d="M8 36.2c6.4 0 7.6-5.6 16-5.6s9.6 5.6 16 5.6" stroke="#5F8D4E" stroke-width="2.6" stroke-linecap="round"></path>
+  </svg>
+  {text && <span class="brand-word">Aussie&nbsp;<b>AI</b></span>}
+</span>

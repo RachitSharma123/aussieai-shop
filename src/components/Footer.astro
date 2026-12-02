@@ -1,40 +1,73 @@
 ---
-const links = [
-  ['Home','/'],
-  ['Services','/services'],
-  ['Missed Call Text Back','/services/missed-call-text-back'],
-  ['AI Receptionist','/services/ai-receptionist'],
-  ['Workflow Automation','/services/workflow-automation'],
-  ['Industries','/industries'],
-  ['Tradies','/industries/tradies'],
-  ['NDIS Providers','/industries/ndis-providers'],
-  ['Integrations','/integrations'],
-  ['Results','/results'],
-  ['Melbourne AI Automation','/melbourne-ai-automation'],
-  ['Sydney AI Automation','/sydney-ai-automation'],
-  ['Brisbane AI Automation','/brisbane-ai-automation'],
-  ['Perth AI Automation','/perth-ai-automation'],
-  ['Gold Coast AI Automation','/gold-coast-ai-automation'],
-  ['Adelaide AI Automation','/adelaide-ai-automation'],
-  ['Canberra AI Automation','/canberra-ai-automation'],
-  ['AI Receptionist Cost Guide','/guides/ai-receptionist-cost-australia'],
-  ['Guides','/guides'],
-  ['FAQ','/faq'],
-  ['Contact','/contact'],
-  ['Privacy Policy','/privacy'],
-  ['Terms','/terms'],
-  ['How We Create Content','/how-we-create-content'],
+import Logo from './Logo.astro';
+
+const columns = [
+  {
+    heading: 'Services',
+    links: [
+      ['All services', '/services'],
+      ['Missed call text back', '/services/missed-call-text-back'],
+      ['AI receptionist', '/services/ai-receptionist'],
+      ['Workflow automation', '/services/workflow-automation'],
+      ['n8n automation', '/services/n8n-automation'],
+      ['Integrations', '/integrations'],
+    ],
+  },
+  {
+    heading: 'Industries',
+    links: [
+      ['All industries', '/industries'],
+      ['Tradies', '/industries/tradies'],
+      ['NDIS providers', '/industries/ndis-providers'],
+      ['Results', '/results'],
+      ['Process', '/process'],
+      ['Pricing', '/#pricing'],
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      ['Guides', '/guides'],
+      ['AI receptionist cost', '/guides/ai-receptionist-cost-australia'],
+      ['FAQ', '/faq'],
+      ['Contact', '/contact'],
+      ['How we create content', '/how-we-create-content'],
+      ['Privacy', '/privacy'],
+      ['Terms', '/terms'],
+    ],
+  },
+  {
+    heading: 'Cities',
+    links: [
+      ['Melbourne', '/melbourne-ai-automation'],
+      ['Sydney', '/sydney-ai-automation'],
+      ['Brisbane', '/brisbane-ai-automation'],
+      ['Perth', '/perth-ai-automation'],
+      ['Gold Coast', '/gold-coast-ai-automation'],
+      ['Adelaide', '/adelaide-ai-automation'],
+      ['Canberra', '/canberra-ai-automation'],
+    ],
+  },
 ];
 ---
 <footer class="footer">
   <div class="container footer-inner">
-    <div>
-      <a href="/" class="footer-brand">Aussie <span>AI</span></a>
-      <p>AI agents and automation systems for Australian businesses.</p>
-      <p>Melbourne, Victoria, Australia</p>
+    <div class="footer-brand-col">
+      <a href="/" class="footer-brand" aria-label="Aussie AI home"><Logo variant="light" size={40} /></a>
+      <p>AI agents and automation systems for Australian businesses. Melbourne based, fixed-price builds, human handoff included.</p>
       <p><a href="tel:+61410706812">0410 706 812</a></p>
+      <p>Melbourne, Victoria, Australia</p>
     </div>
-    <div class="footer-links">{links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-    <p class="footer-copy">© {new Date().getFullYear()} Aussie AI</p>
+    <div class="footer-links">
+      {columns.map((column) => (
+        <div>
+          <h4>{column.heading}</h4>
+          {column.links.map(([label, href]) => <a href={href}>{label}</a>)}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-copy">© {new Date().getFullYear()} Aussie AI · Melbourne, Australia · aussieai.shop</p>
   </div>
 </footer>

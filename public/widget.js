@@ -17,18 +17,18 @@
       height: 62px;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(31, 26, 16, 0.12);
+      border: 1px solid rgba(14, 27, 44, 0.12);
       border-radius: 999px;
-      color: #1f1a10;
-      background: linear-gradient(135deg, #ffc85d, #f4a62a);
-      box-shadow: 0 18px 42px rgba(44, 54, 51, 0.22);
+      color: #0e1b2c;
+      background: #e8a33d;
+      box-shadow: 0 18px 42px rgba(14, 27, 44, 0.28);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .aussie-chat-launcher:hover {
       transform: translateY(-2px);
-      box-shadow: 0 22px 48px rgba(44, 54, 51, 0.26);
+      box-shadow: 0 22px 48px rgba(14, 27, 44, 0.32);
     }
 
     .aussie-chat-launcher svg {
@@ -51,10 +51,10 @@
       height: min(500px, calc(100vh - 140px));
       grid-template-rows: auto 1fr auto;
       overflow: hidden;
-      border: 1px solid rgba(46, 125, 99, 0.18);
+      border: 1px solid rgba(14, 27, 44, 0.14);
       border-radius: 24px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 28px 70px rgba(44, 54, 51, 0.24);
+      background: #fffdf9;
+      box-shadow: 0 28px 70px rgba(14, 27, 44, 0.3);
       backdrop-filter: blur(22px);
       opacity: 0;
       pointer-events: none;
@@ -73,10 +73,10 @@
       align-items: center;
       gap: 12px;
       padding: 16px;
-      border-bottom: 1px solid rgba(23, 33, 31, 0.08);
+      border-bottom: 1px solid rgba(247, 244, 236, 0.12);
       background:
-        radial-gradient(circle at 12% 0%, rgba(244, 166, 42, 0.2), transparent 42%),
-        linear-gradient(135deg, rgba(238, 247, 242, 0.95), rgba(255, 249, 236, 0.92));
+        radial-gradient(circle at 12% 0%, rgba(232, 163, 61, 0.26), transparent 44%),
+        linear-gradient(135deg, #0e1b2c, #16283d);
     }
 
     .aussie-chat-mark {
@@ -85,19 +85,19 @@
       height: 42px;
       place-items: center;
       border-radius: 15px;
-      color: #1f1a10;
+      color: #0e1b2c;
       font-size: 0.82rem;
       font-weight: 900;
-      background: linear-gradient(135deg, #ffd47a, #f4a62a);
+      background: #e8a33d;
       box-shadow: 0 12px 24px rgba(244, 166, 42, 0.2);
     }
 
     .aussie-chat-title {
       min-width: 0;
       flex: 1;
-      color: #17211f;
+      color: #f7f4ec;
       font-size: 0.96rem;
-      font-weight: 850;
+      font-weight: 700;
       line-height: 1.2;
     }
 
@@ -106,9 +106,9 @@
       align-items: center;
       gap: 6px;
       margin-top: 3px;
-      color: #155c49;
+      color: #8fbf79;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .aussie-chat-status::before {
@@ -116,8 +116,8 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: #2e7d63;
-      box-shadow: 0 0 0 5px rgba(46, 125, 99, 0.1);
+      background: #8fbf79;
+      box-shadow: 0 0 0 5px rgba(143, 191, 121, 0.16);
     }
 
     .aussie-chat-close {
@@ -125,10 +125,10 @@
       width: 36px;
       height: 36px;
       place-items: center;
-      border: 1px solid rgba(23, 33, 31, 0.08);
+      border: 1px solid rgba(247, 244, 236, 0.2);
       border-radius: 999px;
-      color: #17211f;
-      background: rgba(255, 255, 255, 0.72);
+      color: #f7f4ec;
+      background: rgba(247, 244, 236, 0.1);
       cursor: pointer;
       font-size: 1.1rem;
       font-weight: 850;
@@ -142,8 +142,8 @@
       overflow-y: auto;
       padding: 16px;
       background:
-        radial-gradient(circle at 90% 14%, rgba(47, 111, 237, 0.08), transparent 34%),
-        linear-gradient(180deg, rgba(255, 249, 236, 0.62), rgba(238, 247, 242, 0.5));
+        radial-gradient(circle at 90% 14%, rgba(232, 163, 61, 0.12), transparent 36%),
+        linear-gradient(180deg, #fbf8f1, #f4f0e5);
     }
 
     .aussie-chat-message {
@@ -151,26 +151,26 @@
       border: 1px solid rgba(23, 33, 31, 0.08);
       border-radius: 17px;
       padding: 10px 12px;
-      color: #17211f;
+      color: #0e1b2c;
       font-size: 0.9rem;
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
-      box-shadow: 0 8px 20px rgba(44, 54, 51, 0.06);
+      box-shadow: 0 8px 20px rgba(14, 27, 44, 0.06);
     }
 
     .aussie-chat-message.bot {
       align-self: flex-start;
       border-bottom-left-radius: 6px;
-      background: rgba(255, 255, 255, 0.88);
+      background: #fffdf9;
     }
 
     .aussie-chat-message.user {
       align-self: flex-end;
-      border-color: rgba(244, 166, 42, 0.38);
+      border-color: rgba(232, 163, 61, 0.45);
       border-bottom-right-radius: 6px;
-      background: linear-gradient(135deg, rgba(255, 207, 109, 0.96), rgba(244, 166, 42, 0.92));
-      font-weight: 650;
+      background: #e8a33d;
+      font-weight: 600;
     }
 
     .aussie-chat-starters {
@@ -181,15 +181,15 @@
     }
 
     .aussie-chat-starter {
-      border: 1px solid rgba(46, 125, 99, 0.16);
+      border: 1px solid rgba(95, 141, 78, 0.24);
       border-radius: 999px;
       padding: 8px 10px;
-      color: #155c49;
-      background: rgba(255, 255, 255, 0.72);
+      color: #40682f;
+      background: #fffdf9;
       cursor: pointer;
       font: inherit;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 600;
     }
 
     .aussie-chat-typing {
@@ -201,15 +201,15 @@
       border-radius: 16px;
       border-bottom-left-radius: 6px;
       padding: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 8px 20px rgba(44, 54, 51, 0.06);
+      background: #fffdf9;
+      box-shadow: 0 8px 20px rgba(14, 27, 44, 0.06);
     }
 
     .aussie-chat-typing span {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: #2e7d63;
+      background: #5f8d4e;
       animation: aussieChatPulse 1.2s ease-in-out infinite;
     }
 
@@ -225,25 +225,25 @@
       display: flex;
       gap: 8px;
       padding: 12px;
-      border-top: 1px solid rgba(23, 33, 31, 0.08);
-      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid rgba(14, 27, 44, 0.08);
+      background: #fffdf9;
     }
 
     .aussie-chat-input {
       min-width: 0;
       flex: 1;
-      border: 1px solid rgba(23, 33, 31, 0.12);
+      border: 1px solid rgba(14, 27, 44, 0.14);
       border-radius: 999px;
       padding: 12px 14px;
-      color: #17211f;
-      background: rgba(248, 246, 240, 0.88);
+      color: #0e1b2c;
+      background: #f7f4ec;
       font: inherit;
       outline: none;
     }
 
     .aussie-chat-input:focus {
-      border-color: rgba(244, 166, 42, 0.54);
-      box-shadow: 0 0 0 3px rgba(244, 166, 42, 0.13);
+      border-color: rgba(95, 141, 78, 0.6);
+      box-shadow: 0 0 0 3px rgba(95, 141, 78, 0.14);
     }
 
     .aussie-chat-send {
@@ -254,10 +254,10 @@
       place-items: center;
       border: 0;
       border-radius: 999px;
-      color: #1f1a10;
-      background: linear-gradient(135deg, #ffc85d, #f4a62a);
+      color: #0e1b2c;
+      background: #e8a33d;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(244, 166, 42, 0.24);
+      box-shadow: 0 10px 22px rgba(232, 163, 61, 0.28);
     }
 
     .aussie-chat-send:disabled {
