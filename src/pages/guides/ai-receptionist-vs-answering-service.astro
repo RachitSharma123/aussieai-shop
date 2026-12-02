@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { breadcrumbSchema, businessSchema, canonicalPath, faqSchema } from '../../data/seo';
+
+const path = '/guides/ai-receptionist-vs-answering-service';
+const title = 'AI Receptionist vs Answering Service Australia (2026) | Aussie AI';
+const description = 'AI receptionist vs answering service in Australia: 2026 published prices from $49/mo AI plans and $25/mo human services, worked costs, and how to choose.';
+
+const rows = [
+  { label: 'Entry price', ai: 'From $49/mo incl GST (LazyTradie Solo, founding price to 19 Dec 2026); $79+GST/mo (Vereo Starter, 100 min); from A$99/mo ex GST (Hey Jodie, unlimited min)', human: 'From $25/mo plus GST (OfficeHQ live answering entry tier); most plans add per-call or per-message usage charges' },
+  { label: 'Who answers', ai: 'A synthetic voice, same greeting every time, picks up instantly, no hold music', human: 'A trained person reading your script, using your business name' },
+  { label: 'Hours', ai: '24/7 by default, nights and weekends included in the monthly price', human: 'Business hours on entry plans; after-hours answering is usually a separate product or surcharge' },
+  { label: 'Bookings and CRM', ai: 'Writes bookings straight into your calendar or CRM on integrated plans; Vereo reports setup from $295+GST one-off for custom integrations', human: 'Messages relayed to your team; calendar management is a distinct plan tier (OfficeHQ lists it from $50/mo plus GST)' },
+  { label: 'Cost behaviour', ai: 'Flat monthly fee; minute-metered plans charge overage (Vereo $0.35+GST/min, LazyTradie top-ups $10/10 min)', human: 'Scales with call and message volume, so a busy month costs more' },
+  { label: 'Records', ai: 'Transcript and summary of every call, searchable later', human: 'Message sheets as taken; recordings depend on the provider and consent rules' },
+  { label: 'In-house human benchmark', ai: 'Covers the routine share of calls at a flat rate', human: 'SEEK puts a full-time receptionist at $60,000-$70,000/yr before super and leave' },
+];
+
+const faqs: [string, string][] = [
+  ['Is an AI receptionist cheaper than an answering service in Australia?',
+   'At low volume they are close: OfficeHQ lists live answering from $25/mo plus GST, while LazyTradie\'s Solo AI plan is $49/mo including GST (founding price to 19 Dec 2026). At higher volume the AI plans win on predictability because the price is flat: a minute-metered AI plan still lands near $100-$300/mo at 150 calls, and unlimited-minute plans like Hey Jodie stay at A$99/mo ex GST, while human per-call charges grow with every answered call.'],
+  ['Can callers tell they are talking to an AI?',
+   'Sometimes, especially on long or unusual calls. A good setup is honest: the voice answers instantly in your business name, handles routine requests, and hands off to you or a human service when a call goes off-script. Some answering companies now sell hybrid AI plus human plans, which tells you the market expects both models to coexist.'],
+  ['What does an answering service cost per month in Australia?',
+   'OfficeHQ publishes live answering plans from $25, $35 and $50 per month, plus GST, with additional charges for usage and add-ons. Those are messaging-focused bundles. For an in-house human, SEEK salary data puts a receptionist at $60,000-$70,000 a year before super.'],
+  ['Which one books jobs straight into my calendar?',
+   'AI receptionists on integrated plans write bookings into your calendar or CRM during the call. Human answering services usually relay messages, and booking is a separate, higher tier: OfficeHQ lists calendar management and appointment bookings on a plan from $50/mo plus GST. If same-minute booking matters, check the integration list before signing.'],
+  ['Do I need to change my phone number?',
+   'No. Both models normally run on call forwarding from your existing number. Check what your carrier charges for forwarding, because it sits outside both providers\' prices: Vereo notes that some phone plans include forwarding and others charge for it.'],
+  ['What happens after hours?',
+   'An AI receptionist answers at 3am the same as midday, included in the flat price. Human services charge extra for nights: OfficeHQ sells after-hours answering as its own product line. If most of your missed calls arrive after hours or on weekends, that difference decides the question on its own.'],
+];
+
+const schemas = [
+  breadcrumbSchema([
+    ['Home', '/'],
+    ['Guides', '/guides'],
+    ['AI Receptionist vs Answering Service', path],
+  ]),
+  businessSchema(),
+  faqSchema(faqs),
+];
+---
+<Base title={title} description={description} canonical={canonicalPath(path)}>
+  <Fragment slot="head">
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+  <Nav />
+  <main>
+    <section class="section page-hero"><div class="container narrow reveal">
+      <p class="eyebrow">GUIDE</p>
+      <h1>AI Receptionist vs Answering Service Australia (2026)</h1>
+      <p class="lead">Both answer the phone when you cannot. One is subscription software with a synthetic voice, the other is people on a script. Here is what each actually costs in Australia right now, with published prices and worked examples.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated December 2026 · 7 min read · Prices verified 3 December 2026, see <a href="/guides/ai-receptionist-vs-answering-service#sources">sources</a></p>
+    </div></section>
+
+    <section class="section"><div class="container narrow reveal">
+      <h2>Quick answer</h2>
+      <p>Choose an <strong>answering service</strong> if you want a human voice on every call, your volume is low and steady, and you mostly need messages taken and relayed: published entry plans start around <strong>$25-$50 per month plus GST</strong> at OfficeHQ, with usage charges on top. Choose an <strong>AI receptionist</strong> if you need nights and weekends covered, bookings written straight into your calendar, and a predictable bill: published self-service plans start at <strong>$49/mo including GST</strong> (LazyTradie founding price), <strong>$79+GST/mo</strong> (Vereo Starter) and <strong>A$99/mo ex GST</strong> (Hey Jodie, unlimited minutes).</p>
+      <p>The models overlap more than the marketing suggests. Some answering companies now sell hybrid AI plus human products, and AI plans increasingly include human-style escalation rules, so the honest comparison is about your call pattern and what happens to each call, not which technology is "better".</p>
+
+      <h2>Side by side: the published facts</h2>
+      <p>Every figure below comes from a provider's own pricing page, checked on 3 December 2026. Where GST treatment differs we say so, because a $49 price excluding GST is really $53.90.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>AI receptionist (subscription)</th><th>Human answering service</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><td><strong>{r.label}</strong></td><td>{r.ai}</td><td>{r.human}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;opacity:0.7;">Prices are entry plans from each provider's published page as at 3 December 2026. Providers change prices and promos; confirm on their pages before you buy.</p>
+
+      <h2>What each model actually is</h2>
+      <p>An <strong>answering service</strong> puts trained operators behind your number. They greet callers in your business name, follow your script, take messages and pass them on by email or SMS. Plans are usually metered: you pay a base fee plus charges per call, per message or per minute, and the bill moves with your volume. OfficeHQ, one of the larger Australian providers, publishes live answering tiers from $25, $35 and $50 per month plus GST, and sells after-hours, overflow and hybrid AI answering as separate product lines. The pitch is a human voice and human judgement; the trade-off is per-use cost and business-hours defaults on entry plans.</p>
+      <p>An <strong>AI receptionist</strong> is software: a synthetic voice that answers instantly, follows your instructions, answers common questions, writes bookings into your calendar or CRM, and escalates anything it cannot handle. Plans are subscription priced, most with an included minute allowance. Australian examples checked today: LazyTradie Solo at $49/mo including GST (a founding price the provider states ends 19 December 2026, 75 included minutes, top-ups from $10 per 10 minutes), Vereo Starter at $79+GST/mo with 100 inbound minutes (overage $0.35+GST/min, one-off setup $295+GST for most setups), and Hey Jodie from A$99/mo excluding GST with unlimited minutes on every plan. Johnni AI publishes no price page at all and works out pricing with you on a call.</p>
+
+      <h2>Worked examples: the same month on each model</h2>
+      <p>Published prices hide the differences, so here is the same hypothetical month priced out on real published rates. Assumptions are stated and every rate is sourced above; your actual call lengths will differ.</p>
+      <p><strong>Scenario 1: quiet month, 40 calls averaging 2 minutes (80 minutes).</strong> LazyTradie Solo covers it inside the included 75 minutes plus one $10 top-up (10 minutes): $59 including GST total. Vereo Starter covers it inside the 100 included minutes: $79 plus GST, about $86.90. A human service entry plan starts lower at $25 plus GST, but usage charges apply from the first call, so the final figure depends on their per-use rates. At this volume the choice is about voice and bookings, not price.</p>
+      <p><strong>Scenario 2: busy month, 150 calls averaging 2.5 minutes (375 minutes).</strong> Minute-metered AI plans start to bite: Vereo's included 100 minutes leave 275 chargeable at $0.35+GST, about $96.25+GST in overage on top of the $79 base, roughly $192.78 all-in including GST. LazyTradie's included 75 minutes leave 300 minutes to buy: ten $25 blocks (or five $50 blocks) cost $250 in top-ups, about $299 including GST with the base plan. Hey Jodie's unlimited-minute plan ignores the volume entirely: A$99 ex GST, about $108.90. This is the scenario where reading the meter matters: if your calls run long, an included-minutes plan can quietly cost several times its headline price.</p>
+      <p><strong>Scenario 3: the in-house alternative.</strong> A full-time receptionist costs $60,000-$70,000 a year before super in SEEK salary data, works set hours, and takes one call at a time. Both outsourced models exist to cover the gap: the routine calls, the after-hours calls, and the days your front desk is already with a customer.</p>
+
+      <h2>Where the answering service wins</h2>
+      <ul>
+        <li><strong>Caller trust on sensitive calls.</strong> Upset customers, medical queries, complex complaints: a person hears the emotion and judgement is included.</li>
+        <li><strong>Very low, steady volume.</strong> If you take a handful of calls a week and only need messages relayed, a from-$25-plus-GST plan is the cheapest published option on this page.</li>
+        <li><strong>Zero setup.</strong> You record a script and go. No calendar integration, no knowledge base, no testing calls at midnight.</li>
+        <li><strong>A voice for a business where AI feels wrong.</strong> Some brands know their callers hang up on robots, and that is a legitimate business call.</li>
+      </ul>
+
+      <h2>Where the AI receptionist wins</h2>
+      <ul>
+        <li><strong>After hours and weekends.</strong> The software answers at 11pm Saturday for $0 extra; human services sell night cover as a product line with a surcharge. For tradies, clinics and agencies, most missed calls live exactly here.</li>
+        <li><strong>Same-minute booking.</strong> The call becomes a calendar entry while the caller is still on the line, instead of a message you action hours later.</li>
+        <li><strong>Predictable cost at volume.</strong> Unlimited-minute plans cap the bill no matter how busy Monday gets; metered plans and per-call human services both scale up with success.</li>
+        <li><strong>A record of every call.</strong> Full transcripts and summaries beat remembered message details when a dispute turns up in three weeks.</li>
+        <li><strong>Instant pickup, no queue.</strong> No hold music at peak times, because every call is answered on the first ring.</li>
+      </ul>
+
+      <h2>The costs that catch people out</h2>
+      <p>Four things distort headline prices in this market. <strong>GST treatment varies</strong>: LazyTradie prices include GST, Vereo and Hey Jodie quote ex GST, so a naive comparison of $49 vs $99 overstates the gap. <strong>Minutes are not calls</strong>: a 100-minute allowance is only 40 calls at 2.5 minutes each, which is why scenario 2 matters. <strong>Setup is real</strong>: Vereo charges a $295+GST one-off fee for most setups, and competitors quote integrations per business, so ask what day-one configuration costs. <strong>Promos expire</strong>: the $49 founding price we cite is scheduled to end 19 December 2026, and if it lapses, the market floor moves up. Check every one of these on the provider's page the week you sign.</p>
+
+      <h2>How to decide in three steps</h2>
+      <ol>
+        <li><strong>Count and time your calls</strong> for one real month, including missed and after-hours. Multiply average length by volume to get the minutes figure that decides whether an included-minutes AI plan fits or meters you into overage.</li>
+        <li><strong>Decide what must happen to a call</strong>: a message relayed, or a booking written into the calendar? The first is the answering service's core skill; the second is where integrated AI plans pull ahead.</li>
+        <li><strong>Call both at their worst</strong>: ring the AI demo number at night with an awkward request, and ring the answering service's after-hours line. Whoever handles your worst-case call well earns the business. For what the software tier costs across the whole market, see our <a href="/guides/ai-receptionist-cost-australia">AI receptionist cost guide</a>, and if you want this built and monitored for you, that is our <a href="/services/ai-receptionist">AI receptionist service</a>.</li>
+      </ol>
+
+      <h2>FAQs</h2>
+      <div class="faq-list">
+        {faqs.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <p>Competitor pricing sources are cited as plain text with their domain; we do not link to rival providers from this page. All competitor pages were re-checked live on 3 December 2026.</p>
+      <ul>
+        <li>LazyTradie (lazytradie.com.au/pricing), Solo $49/mo including GST founding price ending 19 Dec 2026, 75 included minutes, top-ups $10/10 min, $25/30 min, $50/60 min; Business $199/mo with 300 minutes (checked 3 Dec 2026). Their comparison table also lists Johnni's Pay As You Go plan at $49+GST/mo with 60 included minutes, sourced by LazyTradie from each company's own pricing page with their stated check date of 2 Nov 2026.</li>
+        <li>Vereo (vereo.com.au/pricing), Starter $79+GST/mo with 100 inbound minutes, overage $0.35+GST/min, one-off setup $295+GST for most setups; outbound and transfers $0.15+GST/min plus carrier termination; page notes some phone plans charge for forwarding (checked 3 Dec 2026).</li>
+        <li>Hey Jodie (heyjodie.com/en-au/pricing), from A$99/mo excluding GST with unlimited minutes on every plan; higher tiers at A$199 and A$399; enterprise from A$1,000/mo (checked 3 Dec 2026).</li>
+        <li>OfficeHQ (officehq.com.au/pricing), live answering plans from $25, $35 and $50 per month plus GST, with additional charges for usage and add-ons; calendar management and appointment bookings listed on a plan from $50/mo plus GST; after-hours, overflow and hybrid AI answering sold as separate product lines (checked 3 Dec 2026).</li>
+        <li>Johnni AI (johnni.ai), no public price page; the site books a call and works out pricing with you per business (checked 3 Dec 2026).</li>
+        <li><a href="https://au.seek.com/career-advice/role/receptionist/salary" target="_blank" rel="noopener">SEEK receptionist salary guide</a>, typical Australian receptionist salary $60,000-$70,000 per year (accessed 3 Dec 2026).</li>
+      </ul>
+      <p style="font-size:0.85rem;opacity:0.8;">Worked scenarios are illustrative: stated call counts and average lengths are assumptions, and all rates applied are the published figures above. Competitor per-call and per-message usage rates are not published in full on the pages checked, so scenario totals for human services are entry-price based only. Prices change; confirm before buying.</p>
+
+      <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:12px;">
+        <h2 style="margin-top:0;">Want one number that never misses a call?</h2>
+        <p style="margin-bottom:0;">We build and manage AI receptionists for Australian small businesses, with local numbers, booking integration and human handoff. <a class="btn primary" href="/contact">Book a free AI audit</a></p>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</Base>
