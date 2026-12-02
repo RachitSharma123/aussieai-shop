@@ -1,7 +1,7 @@
 /* ==========================================================================
    Aussie AI — design system
    Palette: deep navy / eucalyptus / sunset gold / warm cream
-   Type: Archivo (display) + Inter (body), self-hosted
+   Type: Archivo (display) + IBM Plex Sans (body), self-hosted
    ========================================================================== */
 
 :root {
@@ -26,8 +26,8 @@
   --shadow-lg: 0 44px 90px -46px rgba(14, 27, 44, 0.55);
   --r-card: 22px;
   --r-btn: 999px;
-  --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --container: 1180px;
 }
 
@@ -582,6 +582,28 @@ strong {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* Homepage services: asymmetric 2x2 — featured card spans the left column */
+.services-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.service-featured {
+  grid-row: span 2;
+  justify-content: center;
+  border-color: rgba(95, 141, 78, 0.45);
+  background: linear-gradient(160deg, var(--paper) 55%, var(--euc-tint));
+}
+
+.service-featured h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+}
+
+.service-featured p {
+  font-size: 16px;
+}
+
 .card {
   position: relative;
   display: flex;
@@ -1084,6 +1106,73 @@ strong {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--ink);
+}
+
+/* Pricing differentiation: three deliberately different card treatments */
+.pricing-flat {
+  box-shadow: none;
+}
+
+.pricing-flat .btn.secondary {
+  background: transparent;
+}
+
+.pricing-outline {
+  border: 1.5px dashed var(--line-strong);
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Proof section: real pipeline from the live chat API */
+.proof-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  counter-reset: proof;
+}
+
+.proof-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  counter-increment: proof;
+}
+
+.proof-node::before {
+  content: counter(proof, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+}
+
+.proof-node b {
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+.proof-what {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.proof-note {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 14.5px;
+  color: var(--slate);
+}
+
+.proof-note a {
+  color: var(--euc-deep);
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
@@ -1785,6 +1874,15 @@ tbody tr:hover td {
   .bento.two {
     grid-template-columns: 1fr;
   }
+  .services-bento {
+    grid-template-columns: 1fr;
+  }
+  .service-featured {
+    grid-row: auto;
+  }
+  .proof-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .pricing-grid {
     gap: 30px;
   }
@@ -1860,6 +1958,12 @@ tbody tr:hover td {
   .bento.three,
   .bento.four {
     grid-template-columns: 1fr;
+  }
+  .proof-flow {
+    grid-template-columns: 1fr;
+  }
+  .proof-node {
+    padding: 16px;
   }
   .card {
     padding: 24px;

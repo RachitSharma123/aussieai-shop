@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { services, industries, processSteps, stats, pricing, faqs, dashboard } from '../data/site';
 import { serviceLandingPages, industryLandingPages } from '../data/landing-pages';
 import { businessSchema, canonicalPath, faqSchema } from '../data/seo';
-const topServices = services.slice(0, 4);
+const topServices = services.slice(0, 3);
 const topIndustries = industries.slice(0, 6);
 const topFaqs = faqs.slice(0, 6);
 const schemas = [businessSchema(), faqSchema(topFaqs)];
@@ -20,8 +20,8 @@ const schemas = [businessSchema(), faqSchema(topFaqs)];
       <div class="container hero-grid">
         <div class="reveal">
           <p class="eyebrow">Melbourne built · Practical AI for Australian businesses</p>
-          <h1>Scale your operations <span class="h1-accent">without scaling your team.</span></h1>
-          <p class="lead">Your phone rings while you're on the tools. A booking enquiry lands at 9pm. Aussie AI answers, captures the details and books it in, using the tools you already have.</p>
+          <h1>The phone rings while you're on the tools. <span class="h1-accent">Aussie AI answers it.</span></h1>
+          <p class="lead">A 9pm enquiry shouldn't wait until morning. Aussie AI answers, captures the details and books it in, using the tools you already have.</p>
           <div class="actions hero-actions">
             <a class="btn primary" href="/contact">Get Your Free Automation Blueprint</a>
             <a class="btn secondary" href="/services">See What We Build</a>
@@ -81,7 +81,15 @@ const schemas = [businessSchema(), faqSchema(topFaqs)];
         <h2>Practical AI agents for everyday operations.</h2>
         <p class="section-copy">Start with one useful automation, then expand when the workflow proves value.</p>
       </div>
-      <div class="container bento four">{topServices.map((item) => <article class="card reveal"><h3>{item.title}</h3><p>{item.does}</p><a href="/services">View services</a></article>)}</div>
+      <div class="container services-bento">
+        {topServices.map((item, i) => (
+          <article class={`card reveal${i === 0 ? ' service-featured' : ''}`}>
+            <h3>{item.title}</h3>
+            <p>{item.does}</p>
+            <a href={i === 0 ? '/services' : '/services'}>{i === 0 ? 'See how we build it' : 'View services'}</a>
+          </article>
+        ))}
+      </div>
       <div class="container link-row">
         {serviceLandingPages.map((page) => <a class="pill-link" href={`/services/${page.slug}`}>{page.eyebrow}</a>)}
       </div>
@@ -94,8 +102,8 @@ const schemas = [businessSchema(), faqSchema(topFaqs)];
         <p class="section-copy">Indicative pricing so you know what to expect. Every quote is confirmed after your free audit.</p>
       </div>
       <div class="container bento three pricing-grid">
-        {pricing.map((tier) => (
-          <article class={`card pricing-card reveal${tier.featured ? ' featured' : ''}`}>
+        {pricing.map((tier, i) => (
+          <article class={`card pricing-card reveal${i === 0 ? ' pricing-flat' : ''}${i === 2 ? ' pricing-outline' : ''}${tier.featured ? ' featured' : ''}`}>
             {tier.featured && <span class="pricing-badge">Most popular</span>}
             <h3>{tier.name}</h3>
             <p class="price">{tier.price}</p>
@@ -145,6 +153,36 @@ const schemas = [businessSchema(), faqSchema(topFaqs)];
               </div>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Proof, not promises</p>
+          <h2>The chat on this site runs on the exact stack we build for you.</h2>
+          <p class="section-copy">This is the real serverless API behind the chat widget in the corner of this page. Every guardrail below is live code, not a diagram: off-topic questions are filtered before they ever reach the model, and replies are sanitised and length-capped before a visitor sees them.</p>
+        </div>
+        <div class="proof-flow reveal" role="img" aria-label="Pipeline of the live API powering this website's chat: origin allowlist, scope guard, capped history, LLM call via OpenRouter, reply sanitiser and timeout guard">
+          {[
+            ['Chat widget', 'Your message posts to our API'],
+            ['Origin check', 'aussieai.shop requests only'],
+            ['Scope guard', 'Off-topic questions never reach the model'],
+            ['History cap', 'Last 10 messages, 1,200 characters each'],
+            ['OpenRouter', 'DeepSeek with a locked-down system prompt'],
+            ['Reply sanitiser', 'No links, no markup, 620-character cap'],
+            ['Timeout guard', 'A slow model never hangs your visitor'],
+            ['Answer in chat', 'Capped at 22 seconds, usually far less'],
+          ].map(([stage, what]) => (
+            <div class="proof-node">
+              <b>{stage}</b>
+              <span class="proof-what">{what}</span>
+            </div>
+          ))}
+        </div>
+        <div class="centre-actions reveal">
+          <p class="proof-note">Lead capture builds extend the same stack with n8n: enquiries saved to your own database and an instant Telegram alert to your phone the moment a lead lands. Real tools, explicit handoff points, a human in the loop for anything urgent. <a href="/how-we-create-content">See how we create content</a>.</p>
         </div>
       </div>
     </section>
