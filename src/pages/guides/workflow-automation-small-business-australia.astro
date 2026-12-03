@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { breadcrumbSchema, businessSchema, canonicalPath, faqSchema } from '../../data/seo';
+
+const path = '/guides/workflow-automation-small-business-australia';
+const title = 'Workflow Automation for Small Business Australia (2026) | Aussie AI';
+const description = 'Workflow automation for Australian small business in 2026: published n8n and Make.com prices, five copy-ready recipes, self-host vs cloud costs and honest limits.';
+
+const recipes = [
+  {
+    name: '1. The quote chaser',
+    problem: 'Quotes go out and die quietly. Nobody follows up because chasing feels like nagging.',
+    rows: [
+      ['Trigger', 'Quote marked sent in your CRM, job system, or a spreadsheet row updated'],
+      ['Day 3', 'Send a short personal-style follow-up email referencing the quote number'],
+      ['Day 10', 'Send a final email with a clear question: still worth quoting?'],
+      ['Day 14', 'No reply: log closed, no response, and move on'],
+    ],
+    guardrail: 'Cap at 2 follow-ups per quote. Pull the send history on every run so nothing double-fires after a manual restart.',
+    why: 'Follow-up is pure admin: nothing about it needs a human\u2019s judgement, yet it is always the task that slips when the week gets busy.',
+  },
+  {
+    name: '2. The review request',
+    problem: 'Happy customers walk away silent because asking for reviews is awkward, so only the angry ones ever post.',
+    rows: [
+      ['Trigger', 'Job marked complete or invoice paid in your job system or accounting tool'],
+      ['Day 2', 'Text one link with one sentence: a genuine thank-you and a review link'],
+      ['Day 7', 'No click: send one reminder, then stop'],
+    ],
+    guardrail: 'Skip customers who flagged a complaint, opted out, or asked to be left alone. Check a suppression list on every run.',
+    why: 'Every review request is a small personal favour. Automation sends the ask at exactly the right moment, every time, without anyone remembering.',
+  },
+  {
+    name: '3. Job-status updates',
+    problem: 'Customers call for updates because nobody tells them anything until they ask. Every one of those calls interrupts a job.',
+    rows: [
+      ['Trigger', 'Job status field changes to a milestone: booked, parts ordered, ready, done'],
+      ['Send', 'SMS with the status, the next step, and when you expect to move again'],
+      ['On delay', 'Trigger the update yourself the day the schedule changes, not the day the customer notices'],
+    ],
+    guardrail: 'Send between 7am and 6pm local time only. Rate-limit per customer so a bad day cannot stack ten texts.',
+    why: 'A status call is the most expensive routine call a business takes, because it lands while your team is mid-job. Stopping it helps twice: the customer feels informed and the phone goes quiet.',
+  },
+  {
+    name: '4. Invoice reminders',
+    problem: 'Payment terms slide because reminding people about money feels awkward, so the awkwardness gets paid by your bank balance.',
+    rows: [
+      ['Trigger', 'Invoice overdue by 7 days in Xero or your accounting tool'],
+      ['Day 7', 'Polite reminder with the invoice attached and a direct payment link'],
+      ['Day 14', 'Firmer note, and flag the account so no new work starts'],
+      ['Day 30', 'Escalate to a human. The bot never argues about money'],
+    ],
+    guardrail: 'Skip customers on direct debit or in a disputed-invoice state. Whitelist before you automate.',
+    why: 'Reminders are the classic automation candidate: identical every time, mildly uncomfortable to send, and worth real money when they run without fail.',
+  },
+  {
+    name: '5. Lead routing',
+    problem: 'Webform leads sit in an inbox for hours because nobody owns the first reply.',
+    rows: [
+      ['Trigger', 'New form submission on your website'],
+      ['Step 1', 'Parse the enquiry, score it with simple rules or an AI step, and match it to the right owner'],
+      ['Step 2', 'Text the lead\u2019s details to the owner within a minute and create the follow-up task with a due time'],
+      ['24h check', 'No reply logged: remind the owner, then reassign'],
+    ],
+    guardrail: 'If scoring is uncertain, route to a human queue instead of guessing. Speed beats cleverness: a fast plain reply beats a clever late one.',
+    why: 'The first reply sets the tone of the whole job. Routing makes the first reply automatic, which is why this recipe usually shows results within a week.',
+  },
+];
+
+const faqs: [string, string][] = [
+  ['How much does workflow automation cost a small business in Australia?',
+   'It depends on where the software runs. Self-hosted n8n is free software on a small VPS that lists from about US$4 to US$6 per month, and n8n Cloud lists Starter at 20 EUR per month for 2,500 executions with unlimited users and workflows. Make.com lists Core at US$9 per month for 10,000 credits. Most single-business setups need one small plan, not a stack of them; the real variable is the setup time.'],
+  ['Is n8n really free if I self-host it?',
+   'The software is. n8n publishes a sustainable-use license that permits free internal business use, and the paid plans are for n8n Cloud or an embedded, customer-facing product. Host it yourself on a small VPS and the running cost is the VPS bill, from about US$4 to US$6 per month at entry level, plus your setup and maintenance time.'],
+  ['Is n8n self-hosted free for commercial use in Australia?',
+   'For internal business use, yes under the sustainable-use license: an Australian business automating its own quotes, reminders and routing is the intended free case. What the license restricts is offering n8n itself as part of a paid product to outsiders, such as white-labelling it. If you would rather not touch a server, n8n Cloud Starter is 20 EUR per month, and Make.com Core is US$9 per month for 10,000 credits.'],
+  ['Which is cheaper, Make.com or n8n Cloud?',
+   'At list price, Make.com Core is US$9 per month for 10,000 credits and n8n Cloud Starter is 20 EUR per month for 2,500 executions, so Make looks cheaper. The catch is what a step costs: Make charges a credit for every operation, so a five-step scenario consumes five credits per run, while an n8n execution is billed regardless of complexity. At any real complexity the effective per-workflow cost narrows.'],
+  ['Will automation replace a receptionist or admin staff?',
+   'No, and that framing misses the point. A full-time receptionist costs $60,000-$70,000 a year before super in SEEK salary data, and earns it by judging edge cases. Automation reliably does the repetitive volume: follow-ups, reminders, routing and status texts. Businesses that get value from it reassign the routine work and keep people for judgement, not the other way around.'],
+  ['What happens when an automation breaks?',
+   'Something changes upstream and a step starts failing: a layout shifts, a token expires, a field is renamed. Good setups log every run, alert on failure instead of failing silently, and degrade gracefully. That is also the honest argument for paying someone to own your automations: software does not maintain itself, and an unwatched workflow is a liability, not an asset.'],
+];
+
+const schemas = [
+  breadcrumbSchema([
+    ['Home', '/'],
+    ['Guides', '/guides'],
+    ['Workflow Automation for Small Business', path],
+  ]),
+  businessSchema(),
+  faqSchema(faqs),
+];
+---
+<Base title={title} description={description} canonical={canonicalPath(path)}>
+  <Fragment slot="head">
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+  <Nav />
+  <main>
+    <section class="section page-hero"><div class="container narrow reveal">
+      <p class="eyebrow">GUIDE</p>
+      <h1>Workflow Automation for Small Business Australia (2026)</h1>
+      <p class="lead">Five automation recipes an Australian small business can copy, with the published 2026 prices for the software that runs them, what self-hosting really costs, and the honest limits nobody puts on their landing page.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated December 2026 · 9 min read · Prices verified 4 December 2026, see <a href="/guides/workflow-automation-small-business-australia#sources">sources</a></p>
+    </div></section>
+
+    <section class="section"><div class="container narrow reveal">
+      <h2>Quick answer</h2>
+      <p>The software is the cheap part. n8n's Community Edition is free open-source software you can run on a small VPS from about <strong>US$4 to US$6 per month</strong>, n8n Cloud lists <strong>Starter at 20 EUR per month</strong> (2,500 executions, unlimited users and workflows), and Make.com lists <strong>Core at US$9 per month</strong> (10,000 credits). The investment that matters is setup and maintenance time, which is exactly where most DIY automation projects quietly fail.</p>
+      <p>Below: what automation actually does for a small business, the published price comparison, five recipes with trigger and action tables you can copy, when automation beats hiring, and the failure modes to plan for.</p>
+
+      <h2>What workflow automation actually does</h2>
+      <p>Workflow automation connects the apps you already use so that a routine sequence runs itself. A form submission reaches your phone as a text within a minute. An overdue invoice gets a polite reminder without anyone having a bad morning. A finished job triggers a review request while the experience is still fresh. Nothing here is artificial intelligence in the movie sense; it is plumbing with good manners and a reliable memory.</p>
+      <p>The economic effect is narrower than the marketing suggests, and that matters when you are deciding what to automate. Automation removes <em>repetition</em>, not <em>responsibility</em>. The tasks worth automating share three traits: they happen over and over, they follow the same steps, and they need little judgement. Follow-ups, reminders, status updates and lead routing all fit. One-off odd jobs do not, and automating them just moves the work from doing to debugging.</p>
+
+      <h2>Self-host vs cloud: the published prices</h2>
+      <p>The automation engine is cheap or free; the choice is who carries the upkeep. Self-hosting puts the software on a server you rent, which costs a few US dollars a month and takes technical confidence. Cloud plans trade a higher subscription for someone else handling uptime, backups and updates. Both figures below are the providers' own published prices, checked 4 December 2026.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Published price</th><th>What you get</th><th>Who carries the upkeep</th></tr></thead>
+          <tbody>
+            <tr><td><strong>n8n self-hosted (Community Edition)</strong></td><td>Software free; VPS from about US$4-$6/mo (DigitalOcean Droplets start at $4/mo)</td><td>Unlimited workflows and executions, unlimited users, your own hardware</td><td>You: updates, backups, monitoring</td></tr>
+            <tr><td><strong>n8n Cloud</strong></td><td>Starter 20 EUR/mo with 2.5K executions, billed annually; Pro 50 EUR/mo with 10K executions</td><td>Unlimited users and workflows on every plan</td><td>n8n: managed cloud, updates and uptime</td></tr>
+            <tr><td><strong>Make.com</strong></td><td>Free tier 1,000 credits/mo; Core US$9/mo; Pro US$16/mo; Teams US$29/mo, all at 10k credits</td><td>Hosted visual builder, thousands of app integrations</td><td>Make: hosted, credit-metered</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;opacity:0.7;">Prices are the providers' published plans as at 4 December 2026. n8n plan prices are EUR-denominated; self-host running costs are USD list prices. Make.com prices were captured from the Internet Archive snapshot of 6 October 2026 because the live page blocks scripted access (we verified the block the same day); the archived page carries a banner announcing price changes from January 2027. Providers change prices; confirm on their pages before you buy.</p>
+
+      <h2>How much time does automation actually save?</h2>
+      <p>Time-saved percentages have no honest source, so this guide refuses to quote one. What can be said honestly: a quote chaser that fires reliably does the follow-up nobody did on a busy Tuesday. A review request that goes out two days after every job replaces a task that requires memory and mild social discomfort. Multiply by the number of quotes, jobs and invoices you actually handle, and the saved time is real but business-specific: it is your volume multiplied by minutes, not an industry percentage.</p>
+      <p>One honest benchmark does exist: a full-time receptionist is the traditional answer to admin overload. In SEEK salary data (accessed 4 Dec 2026), the typical Australian receptionist salary sits at <strong>$60,000-$70,000</strong> before super or leave. Automation is not a receptionist, but a stack of recipes covering follow-ups, reminders and routing removes enough routine traffic that one person can hold the line at peak times instead of drowning. For the phone-specific version of that comparison, see our <a href="/guides/ai-receptionist-cost-australia">AI receptionist cost guide</a>.</p>
+
+      <h2>The five recipes</h2>
+      <p>Each recipe is written as a trigger and action table with a guardrail, so it can be rebuilt in any tool: n8n, Make, or your job system's built-in rules. The guardrails are not decoration. They are the difference between an automation that earns its keep and one that texts a customer five times because someone restarted a workflow.</p>
+      {recipes.map((r) => (
+        <div style="margin-top:1.5rem;">
+          <h3>{r.name}</h3>
+          <p>{r.problem}</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Step</th><th>Action</th></tr></thead>
+              <tbody>
+                {r.rows.map(([step, action]) => (
+                  <tr><td><strong>{step}</strong></td><td>{action}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.85rem;opacity:0.8;"><strong>Guardrail:</strong> {r.guardrail}</p>
+          <p style="font-size:0.85rem;opacity:0.8;"><strong>Why it works:</strong> {r.why}</p>
+        </div>
+      ))}
+
+      <h2>When automation beats hiring</h2>
+      <p>Hiring is the right answer when the work needs judgement, variety or a human face, or when volume is unpredictable. Automation beats hiring when the work is repetitive, the rules can be written down, and the volume justifies the setup cost. The recipes above are all in the second category. That is the whole test: if you cannot write the rule, you cannot automate it, and if you can write the rule, you usually should not be paying a human to be a macro.</p>
+      <p>There is a middle path most businesses eventually take: automate the routine layer and let people handle judgement calls. The same logic applies to your phone line. If most of what your team loses to is routine status calls and booking requests, an <a href="/services/ai-receptionist">AI receptionist service</a> covers that layer the same way these recipes cover admin, while your team keeps the conversations that need a person.</p>
+
+      <h2>The honest limits</h2>
+      <ul>
+        <li><strong>Integrations break.</strong> Sites relaunch, APIs change, tokens expire. Every recipe above needs a failure alert, not silent failure, and a half-day of maintenance every few months is normal.</li>
+        <li><strong>Edge cases are where bots embarrass businesses.</strong> A mis-sent reminder to a customer in a billing dispute costs more than it saved. Keep humans for the awkward 10 percent, and write escalation rules before you need them.</li>
+        <li><strong>Security is yours when you self-host.</strong> Your n8n instance holds the credentials your workflows use: inbox access, CRM keys, SMS credits. Patching, backups and access control are your job, not a vendor's.</li>
+        <li><strong>Licensing has limits.</strong> n8n's sustainable-use license permits internal business use; embedding n8n in a product you sell to others needs a commercial agreement with n8n.</li>
+        <li><strong>Make.com pricing changes January 2027</strong>, per the banner on its pricing page (archived 6 Oct 2026). If you build on Make this quarter, re-check the credit economics before you renew anything annual.</li>
+        <li><strong>Self-host economics depend on your time.</strong> At US$4-$6/month the server is incidental; the cost is the hours of setup and upkeep. If your hourly rate is high, cloud plans exist precisely to sell you back that time.</li>
+      </ul>
+
+      <h2>FAQs</h2>
+      <div class="faq-list">
+        {faqs.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <p>Competitor and vendor pricing sources are cited below; rival automation platforms are cited as plain text with their domain rather than as outbound links. All pages were re-checked on 4 December 2026 unless dated otherwise.</p>
+      <ul>
+        <li>n8n (n8n.io/pricing), Cloud Starter 20 EUR/mo with 2.5K workflow executions and unlimited steps (billed annually), Pro 50 EUR/mo with 10K executions, Business 667 EUR/mo with 40K executions, Enterprise custom; all plans include unlimited users and workflows and every integration; Business overage EUR 4,000 / $4,800 per extra 300k executions, price history noting EUR 4,000 / $4,800 since 26 October 2026; Community Edition described by n8n as a standard self-hosted version available on GitHub (checked 4 Dec 2026).</li>
+        <li>Make.com (make.com/en/pricing), Free 1,000 credits/mo, Core US$9/mo, Pro US$16/mo, Teams US$29/mo, all paid tiers at 10k credits/mo (Internet Archive snapshot dated 6 October 2026; the live page returned an access block to scripted requests, re-verified 4 Dec 2026; page banner announces pricing changes from January 2027).</li>
+        <li>DigitalOcean (digitalocean.com/pricing), Droplets virtual machines starting at $4/mo; Cloudways managed hosting from $11/mo (checked 4 Dec 2026).</li>
+        <li><a href="https://au.seek.com/career-advice/role/receptionist/salary" target="_blank" rel="noopener">SEEK receptionist salary guide</a>, typical Australian receptionist salary $60,000-$70,000 (accessed 4 Dec 2026).</li>
+      </ul>
+      <p style="font-size:0.85rem;opacity:0.8;">Time saved is business-specific: your volume multiplied by minutes per task, not an industry percentage. VPS figures are US-dollar list prices that vary with region and billing terms. Prices change; confirm before buying.</p>
+
+      <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:12px;">
+        <h2 style="margin-top:0;">Want these recipes built and monitored for you?</h2>
+        <p style="margin-bottom:0;">We build and manage workflow automation for Australian small businesses, with failure alerts, maintenance and human handoff included. <a class="btn primary" href="/contact">Book a free AI audit</a></p>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</Base>
