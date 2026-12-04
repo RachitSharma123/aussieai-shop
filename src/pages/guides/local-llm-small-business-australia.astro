@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { breadcrumbSchema, businessSchema, canonicalPath, faqSchema } from '../../data/seo';
+
+const path = '/guides/local-llm-small-business-australia';
+const title = 'Local LLMs for Australian Small Business: 2026 Guide | Aussie AI';
+const description = 'Local LLMs for Australian small business in 2026: real mini PC and workstation prices from an AU retailer, published cloud API rates, a worked cost comparison and the privacy picture.';
+
+const hardware = [
+  {
+    tier: 'Entry mini PC',
+    example: 'ASUS NUC 14 Essential, Celeron N150 barebone',
+    price: '$329',
+    runs: 'Smallest open model tiers, single tasks, testing',
+  },
+  {
+    tier: 'Budget mini PC',
+    example: 'MSI Cubi N ADL, Celeron N100, 4GB RAM, 128GB SSD',
+    price: '$549',
+    runs: 'Smallest tiers only; 4GB RAM is the hard limit here',
+  },
+  {
+    tier: 'Mid mini PC',
+    example: 'MSI Cubi NUC, Core 5 120U, 16GB RAM, 1TB SSD',
+    price: '$1,299',
+    runs: 'Small tiers (roughly 8B-class) comfortably; slow on bigger ones',
+  },
+  {
+    tier: 'AI-capable mini PC',
+    example: 'ASUS NUC 15 Pro AI barebone, Ultra 5 225H, 16GB RAM, 512GB SSD',
+    price: '$1,399',
+    runs: 'Small tiers fast, mid tiers slowly, no discrete GPU',
+  },
+  {
+    tier: 'GPU workstation',
+    example: 'ASUS ROG GR70, Ryzen 9, 32GB RAM, GeForce RTX 5070',
+    price: '$3,699',
+    runs: 'Mid tiers fast; the biggest open tiers still do not fit',
+  },
+  {
+    tier: 'Developer AI box',
+    example: 'MSI EdgeXpert AI Supercomputer, Grace Blackwell GB10, 128GB unified memory',
+    price: '$12,399',
+    runs: 'Large tiers locally; priced well past most small businesses',
+  },
+];
+
+const faqs: [string, string][] = [
+  ['How much does it cost to run a local LLM for a small Australian business?',
+   'Two costs stack: the hardware up front and the electricity after. A local retailer lists entry mini PCs from $329 to $549, mid-tier machines with 16GB of RAM around $1,299 to $1,399, and a GPU workstation from $3,699, all checked December 2026. Electricity for an always-on mini PC is a few dollars a month; a GPU workstation under sustained load costs tens of dollars a month to run, depending on your tariff. The comparison that matters is against cloud API pricing, where published rates put a heavy document-processing workload at well under $60 a month.'],
+  ['Is a local LLM cheaper than paying for cloud API calls?',
+   'At modest volumes, no. A worked example on published December 2026 rates: 20 million input tokens plus 5 million output tokens a month on DeepSeek\u2019s flash model costs about $12 at peak rates. A $1,299 mini PC plus electricity takes years to break even against that, and it runs smaller, less capable models. Local hardware wins on privacy control, offline use, cost predictability at sustained high volume, and freedom from per-token rate spikes. If your real workload is a few thousand enquiries a month, cloud API spend is the smaller number.'],
+  ['Does the Privacy Act require Australian small businesses to keep data local?',
+   'The Privacy Act 1988 covers organisations with an annual turnover of more than $3 million and Australian Government agencies, per OAIC guidance. Businesses under that threshold are generally outside the Act, with exceptions for areas like health information, and none of it is a rule that data must stay on your own hardware. The practical drivers for local AI are usually client contracts, professional confidentiality expectations and board-level caution rather than a legal mandate. OAIC has also published specific guidance on generative AI models and commercially available AI products, which is worth reading before you send customer data to any model, local or cloud.'],
+  ['Which local models should a small business start with?',
+   'Start small and measure. The Ollama library lists ready-to-run open models with parameter-size tags, and the small tiers of families like Llama 3.1 (8B), Qwen 3.5 and Gemma are the ones current mini PCs handle well. Try your actual tasks: summarise ten real documents, draft ten real replies, and judge the quality yourself. If the small tiers fail your tasks, the honest options are a bigger machine, a better cloud model, or a human in the loop, not wishful tuning.'],
+  ['Can a local LLM answer my business phone?',
+   'Not on small-business hardware, and not well. Real-time phone conversation needs low latency, telephony integration and call-handling logic that a mini PC running open models does not deliver reliably at this budget. The practical pattern is hybrid: cloud AI handles the live phone line because speed and integration matter most there, while local models suit back-office document and drafting work where a few seconds of delay is harmless. That is the split we build around, and it is why our AI receptionist service runs on managed cloud infrastructure rather than a box in your storeroom.'],
+  ['How long does it take to set up a local LLM?',
+   'Setup is hours, not weeks: install a runtime like Ollama, pull a model from its library, and point your tooling at it. The ongoing cost is the part people underestimate. Updates, model re-evaluation when new versions land, monitoring output quality drift and keeping the machine patched are recurring work, the same maintenance burden that comes with self-hosting any other software. If nobody on your team wants that job, a managed cloud setup costs less than the hours it replaces.'],
+];
+
+const schemas = [
+  breadcrumbSchema([
+    ['Home', '/'],
+    ['Guides', '/guides'],
+    ['Local LLMs for Small Business', path],
+  ]),
+  businessSchema(),
+  faqSchema(faqs),
+];
+---
+<Base title={title} description={description} canonical={canonicalPath(path)}>
+  <Fragment slot="head">
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+  <Nav />
+  <main>
+    <section class="section page-hero"><div class="container narrow reveal">
+      <p class="eyebrow">GUIDE</p>
+      <h1>Local LLMs for Australian Small Business: 2026 Guide</h1>
+      <p class="lead">When a local language model makes sense for an Australian small business, with real mini PC and workstation prices from an AU retailer, published cloud API rates for the honest comparison, and the privacy picture from the regulator itself.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.7;">Last updated December 2026 · 9 min read · Prices verified 5 December 2026, see <a href="/guides/local-llm-small-business-australia#sources">sources</a></p>
+    </div></section>
+
+    <section class="section"><div class="container narrow reveal">
+      <h2>Quick answer</h2>
+      <p>A useful local AI setup starts around <strong>$1,299 to $1,399</strong> (16GB mini PC from current Australian retail listings), and entry boxes exist from <strong>$329</strong> for testing. Against that, published cloud API rates put a substantial document workload at <strong>$12 to $60 a month</strong>. So the case for local AI in a small business is almost never raw cost. It is data control, offline operation and predictable spend at sustained high volume. If those are not your constraints, the cloud bill is the smaller number.</p>
+      <p>Below: what local models can and cannot do, the hardware tiers with real prices, the privacy rules that actually apply, the worked cost comparison, and the maintenance reality nobody mentions in the sales pitch.</p>
+
+      <h2>What a local LLM actually is</h2>
+      <p>A local LLM is the same kind of text model behind the cloud chatbots, except the weights sit on your hardware and nothing leaves the building at inference time. You type a prompt, your CPU, and if you have one your GPU, does the maths, and the answer appears without an internet round trip. Runtime projects like Ollama package this so a single command downloads a model and serves it; the Ollama library currently lists families such as <strong>Llama 3.1 (8B, 70B)</strong>, <strong>DeepSeek-R1 (1.5B up to 671B)</strong>, <strong>Qwen 3.5 (0.8B up to 122B)</strong>, Gemma and OpenAI's open-weight <strong>gpt-oss (20B, 120B)</strong>, each with parameter-size tags showing what you are pulling (checked 5 December 2026).</p>
+      <p>The parameter count is the honest dividing line. Small tiers in the single-digit billions fit comfortably in a 16GB mini PC and are genuinely useful for summarising, drafting, classifying and extraction. The 30B to 70B tier behaves noticeably better on nuance and instructions, and it wants GPU memory measured in tens of gigabytes, which is workstation territory. The frontier-sized open models (70B and up, or the 100B+ MoE families) do not belong in a small business server rack at all, on price alone.</p>
+
+      <h2>What current hardware costs in Australia</h2>
+      <p>These are live retail listings, not configure-to-order dreams. We pulled the mini PC search results from JW Computers, a Brisbane-based national retailer, on 5 December 2026 and used their listed prices as-is. Street prices move weekly and vary with stock, so treat this table as the shape of the market rather than a quote.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Example listing</th><th>Listed price</th><th>What it realistically runs</th></tr></thead>
+          <tbody>
+            {hardware.map((h) => (
+              <tr><td><strong>{h.tier}</strong></td><td>{h.example}</td><td>{h.price}</td><td>{h.runs}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;opacity:0.7;">Prices are JW Computers' listed prices as at 5 December 2026 (some were marked down from higher list prices that day; discounts end). RAM, not marketing names, decides what fits: 4GB runs almost nothing useful, 16GB holds the small tiers, 32GB plus a discrete GPU handles mid tiers. The $12,399 box exists so you know the ceiling exists, not because we expect you to buy it.</p>
+
+      <h2>Electricity, roughly</h2>
+      <p>An always-on mini PC draws on the order of 10 to 15 watts, which lands around <strong>$3 to $5 a month</strong> at typical residential tariffs of roughly 30 to 35 cents per kWh. A GPU workstation pulling 300 to 400 watts under sustained load costs tens of dollars a month at the same tariffs, though nobody runs inference flat out around the clock in practice. These are rough estimates for planning, not sourced figures; your tariff, state and usage pattern decide the real number. The point is that electricity is a rounding error for the mini PC tiers and only becomes a line item once a discrete GPU is involved.</p>
+
+      <h2>The honest comparison: published cloud API prices</h2>
+      <p>Local hardware competes against a cloud API bill, so the comparison needs real published rates, not vibes. DeepSeek publishes per-token pricing for its API, checked 5 December 2026: the <strong>deepseek-flash</strong> model lists at <strong>$0.30 per 1M input tokens</strong> and <strong>$1.20 per 1M output tokens</strong> at peak rates (cache hits and off-peak windows cut those numbers further: cache-hit input is $0.003 to $0.006 per 1M). Its larger <strong>deepseek-v4-pro</strong> lists at <strong>$1.32 per 1M input</strong> and <strong>$3.96 per 1M output</strong> at peak. Concurrency is capped per tier (2,500 and 500 parallel requests respectively), which is a real difference from your own hardware, but at small-business volumes the caps are rarely the constraint.</p>
+      <p>A worked example, with every input labelled: suppose a business processes roughly <strong>20 million input tokens and 5 million output tokens a month</strong>, think a few hundred long documents summarised plus daily drafts and classification across a small team. That is an assumption, not a measured average; your workload may be a tenth or ten times this. At deepseek-flash peak rates it costs about <strong>$6 of input plus $6 of output, roughly $12 a month</strong>. Triple the volume and it is still under $60 a month. Against a $1,299 mini PC plus a few dollars of power, the break-even at that volume is measured in years, and the mini PC runs smaller, weaker models the whole time.</p>
+      <p>So when does local win? When the volume is sustained and heavy, when per-token pricing spikes as usage grows, when work must continue offline, or when the data simply must not leave the premises because a client contract says so. Also worth naming: local spend is fixed, which some businesses value even when it is numerically worse. A predictable $1,300 once beats a variable bill if the variable bill is the anxiety, not the amount.</p>
+
+      <h2>Privacy: what the law actually says</h2>
+      <p>This is where the marketing gets sloppiest, so we went to the regulator. The OAIC's published guidance states plainly that <strong>the Privacy Act 1988 covers organisations with an annual turnover of more than $3 million and Australian Government agencies</strong> (checked 5 December 2026). Most small businesses therefore sit outside the Act\u2019s direct reach, though exceptions exist, health service providers being the obvious one. Nothing in the framework mandates that your data stay on hardware you own.</p>
+      <p>The practical privacy case for local AI is contractual and reputational: client agreements increasingly restrict where data may be processed, professional clients expect confidentiality by design, and sending customer text to a third-party API is a decision someone should own deliberately. The OAIC has published dedicated guidance on privacy and generative AI models and on commercially available AI products, and reading it before connecting customer data to any model, local or cloud, is the correct move regardless of which side of the $3 million line you sit on. For businesses where client data governance is the driving constraint, our <a href="/services/local-llm-business">local LLM for business</a> service starts from exactly this question: what does your data actually require, rather than what does the brochure recommend.</p>
+
+      <h2>When local beats cloud, and when it does not</h2>
+      <p>Local makes sense when at least one of these is true: the data is contractually or ethically fenced, the workload runs at sustained high volume where token bills compound, operations must survive internet outages, or you want fixed costs over variable ones. A bulk document pipeline over material you cannot upload, an always-on internal drafting assistant for a team of twelve, an extraction job over tens of thousands of records: all reasonable local candidates.</p>
+      <p>Cloud wins when volume is modest or bursty, when you need the best model quality per dollar, when usage is unpredictable, or when nobody on the team wants to own a machine. Most Australian small businesses asking this question are in the second group, and that is fine: the cloud API bill for a realistic workload is smaller than the hardware, and the models are better. The mistake to avoid is buying hardware to save money that a published price list already shows you will not save. If your real goal was removing repetitive admin work rather than running models yourself, that problem is solved cheaper with our <a href="/guides/workflow-automation-small-business-australia">workflow automation recipes</a>, which need no GPU at all.</p>
+
+      <h2>Setup effort, honestly stated</h2>
+      <p>Getting a model running is an afternoon: install a runtime such as Ollama, pull a small-tier model from its library, connect your tooling. What follows is recurring work, and this is where DIY local AI quietly fails. Models update and behaviour shifts, prompts that worked on one version fail on the next, the box needs patching like any other server, and output quality needs a human checking sample outputs every few weeks. Budget a few hours a month to keep a local setup healthy, or pay someone to own it. Our <a href="/services/workflow-automation">workflow automation service</a> carries the same maintenance philosophy: unwatched software decays, watched software compounds.</p>
+
+      <h2>The honest limits</h2>
+      <ul>
+        <li><strong>Small local models are noticeably worse than frontier cloud models.</strong> The 8B-class tier that fits a mini PC is good at structured, narrow tasks and poor at judgement-heavy ones. If your task needs the best model, local hardware in a small-business budget cannot currently deliver it.</li>
+        <li><strong>The cost case is usually negative.</strong> At the volumes most small businesses actually run, published API pricing beats hardware break-even by years. Buy local for control, not for savings.</li>
+        <li><strong>RAM is destiny.</strong> The parameter tiers a machine can hold are set by memory, so the cheap 4GB boxes in retailer listings are test beds, not production machines. Match the machine to the model tier you have verified you need.</li>
+        <li><strong>Pricing listed here moves.</strong> Retailer prices change weekly and API providers restructure rates; every figure in this guide carries a check date for a reason. Re-verify before you budget.</li>
+        <li><strong>Local AI is not a phone answerer.</strong> Live conversation needs latency and telephony plumbing that small-business local setups do not deliver. For the phone layer, a managed <a href="/services/ai-receptionist">AI receptionist</a> is the honest tool; keep local models for document and drafting work.</li>
+      </ul>
+
+      <h2>FAQs</h2>
+      <div class="faq-list">
+        {faqs.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <p>Vendor and retailer pricing sources are cited below as plain text with their domain rather than as outbound links. All pages were re-checked on 5 December 2026 unless dated otherwise.</p>
+      <ul>
+        <li>JW Computers (jw.com.au), mini PC search listings: ASUS NUC 14 Essential Celeron N150 barebone $329; MSI Cubi N ADL Celeron N100 4GB/128GB $549; MSI Cubi NUC Core 5 120U 16GB/1TB $1,299; ASUS NUC 15 Pro AI barebone Ultra 5 225H 16GB/512GB $1,399; ASUS ROG GR70 Ryzen 9 32GB RTX 5070 $3,699; MSI EdgeXpert AI Supercomputer Grace Blackwell GB10 128GB $12,399 (checked 5 Dec 2026; several items listed at discounted prices off higher list prices that day).</li>
+        <li>DeepSeek API pricing (api-docs.deepseek.com/quick_start/pricing): deepseek-flash $0.003-$0.006 per 1M input tokens on cache hit, $0.15 off-peak / $0.30 peak per 1M input on cache miss, $0.60 off-peak / $1.20 peak per 1M output; deepseek-v4-pro $0.022-$0.044 cache-hit input, $0.66 off-peak / $1.32 peak input, $1.98 off-peak / $3.96 peak output; concurrency limits 2,500 and 500 (checked 5 Dec 2026). Prices are USD.</li>
+        <li><a href="https://ollama.com/library" target="_blank" rel="noopener">Ollama library</a>: current model families and parameter-size tags, including Llama 3.1 (8B, 70B, 405B), DeepSeek-R1 (1.5B-671B), Qwen 3.5 (0.8B-122B), Gemma and gpt-oss (20B, 120B) (checked 5 Dec 2026).</li>
+        <li><a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies" target="_blank" rel="noopener">OAIC privacy guidance for organisations and government agencies</a>: the Privacy Act 1988 covers organisations with an annual turnover of more than $3 million and Australian Government agencies; the page also lists OAIC's dedicated generative-AI and commercial-AI-product guidance (checked 5 Dec 2026).</li>
+      </ul>
+      <p style="font-size:0.85rem;opacity:0.8;">Electricity figures in this guide are rough planning estimates from typical wattages and residential tariffs of roughly 30-35 cents per kWh; actual tariffs vary by state, plan and time of use. The worked API cost example is labelled with its assumed volumes; your token mix and caching behaviour will differ. Hardware prices are retailer list prices on the check date and change frequently.</p>
+
+      <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:12px;">
+        <h2 style="margin-top:0;">Want the local-vs-cloud decision made for your data?</h2>
+        <p style="margin-bottom:0;">We assess what your privacy constraints and volumes actually require, then build and maintain the right mix of local and cloud AI, with monitoring and human handoff included. <a class="btn primary" href="/contact">Book a free AI audit</a></p>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</Base>
